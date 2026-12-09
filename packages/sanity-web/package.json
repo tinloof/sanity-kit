@@ -7,41 +7,35 @@
 		"url": "git+ssh://git@github.com/tinloof/sanity-kit.git",
 		"directory": "packages/sanity-web"
 	},
+	"type": "module",
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
-			"import": "./dist/index.mjs",
-			"require": "./dist/index.js"
+			"default": "./dist/index.js"
 		},
 		"./components": {
 			"types": "./dist/components/index.d.ts",
-			"import": "./dist/components/index.mjs",
-			"require": "./dist/components/index.js"
+			"default": "./dist/components/index.js"
 		},
 		"./components/*": {
 			"types": "./dist/components/*.d.ts",
-			"import": "./dist/components/*.mjs",
-			"require": "./dist/components/*.js"
+			"default": "./dist/components/*.js"
 		},
 		"./utils": {
 			"types": "./dist/utils/index.d.ts",
-			"import": "./dist/utils/index.mjs",
-			"require": "./dist/utils/index.js"
+			"default": "./dist/utils/index.js"
 		},
 		"./utils/*": {
 			"types": "./dist/utils/*.d.ts",
-			"import": "./dist/utils/*.mjs",
-			"require": "./dist/utils/*.js"
+			"default": "./dist/utils/*.js"
 		},
 		"./types": {
 			"types": "./dist/types/index.d.ts",
-			"import": "./dist/types/index.mjs",
-			"require": "./dist/types/index.js"
+			"default": "./dist/types/index.js"
 		},
 		"./fragments": {
 			"types": "./dist/fragments/index.d.ts",
-			"import": "./dist/fragments/index.mjs",
-			"require": "./dist/fragments/index.js"
+			"default": "./dist/fragments/index.js"
 		},
 		"./package.json": "./package.json"
 	},
@@ -72,15 +66,18 @@
 		"next-sanity": "^13.3.4",
 		"react": "^19.2.4",
 		"react-dom": "^19.2.4",
-		"sanity": "^6.12.0"
+		"sanity": "^6.12.0 || ^7.0.0"
 	},
 	"dependencies": {
 		"@portabletext/react": "^8.0.1",
 		"@sanity/asset-utils": "^2.3.0",
 		"@sanity/client": "^8.6.1",
 		"@sanity/image-url": "^2.1.1",
-		"groq": "6.14.1",
+		"groq": "^6.12.0",
 		"speakingurl": "^14.0.1"
+	},
+	"engines": {
+		"node": ">=22.12"
 	},
 	"publishConfig": {
 		"access": "public"
