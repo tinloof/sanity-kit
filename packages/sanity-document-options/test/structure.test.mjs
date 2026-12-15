@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {withExtends} from "@tinloof/sanity-extends";
 import {createSchema} from "sanity";
-import {createStructureBuilder, structureTool} from "sanity/structure";
+import {createStructureBuilder} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure";
+import {structureTool} from "sanity/structure";
 import {documentOptions} from "../dist/index.js";
 
 const doc = (name, options) => ({
@@ -45,6 +46,7 @@ function setup(types, structure) {
 	const tool = plugin.plugins[0].tools[0];
 	const S = createStructureBuilder({
 		source,
+		workspace: source,
 		defaultDocumentNode: tool.options.defaultDocumentNode,
 	});
 	const context = {...source, documentStore: {}};

@@ -27,7 +27,12 @@ after(() => dom.window.close());
 const {createElement: h, act} = await import("react");
 const {createRoot} = await import("react-dom/client");
 const {ThemeProvider} = await import("@sanity/ui");
-const {defaultTheme} = await import("sanity");
+const defaultTheme =
+	(
+		await import(
+			"sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
+		)
+	).defaultTheme ?? (await import("sanity")).defaultTheme;
 const {redirectsSchema} = await import("../dist/index.js");
 const Input = redirectsSchema.components.input;
 

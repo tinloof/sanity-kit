@@ -1,6 +1,7 @@
+import type {SanityClient} from "@sanity/client";
 import {createImageUrlBuilder} from "@sanity/image-url";
 import type {ResolvedMetadata} from "next";
-import type {Image, SanityClient} from "sanity";
+import type {Image} from "sanity";
 import {localizePathname, pathToAbsUrl} from "./urls";
 
 type Seo = {

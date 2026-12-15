@@ -1,8 +1,8 @@
 import Sections from "@/components/sections";
-import type {PAGE_QUERY_RESULT} from "@/sanity.types";
+import type {loadPage} from "@/data/sanity";
 
 export interface PageProps {
-	data: PAGE_QUERY_RESULT;
+	data: Awaited<ReturnType<typeof loadPage>>;
 }
 
 export function Page({data}: PageProps) {

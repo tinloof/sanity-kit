@@ -16,9 +16,8 @@ import {
 import * as PathUtils from "@sanity/util/paths";
 import {getDocumentPath, stringToPathname} from "@tinloof/sanity-web";
 import type React from "react";
-import {type ReactElement, useCallback, useMemo, useRef, useState} from "react";
+import {type ReactElement, useCallback, useMemo, useRef} from "react";
 import {
-	FormFieldValidationStatus,
 	type FormPatch,
 	type PatchEvent,
 	type Path,
@@ -34,7 +33,7 @@ import {
 } from "sanity/presentation";
 import {styled} from "styled-components";
 import {useDebounce, useDebouncedCallback} from "use-debounce";
-
+import {useFolderLock} from "../hooks/use-folder-lock";
 import {useAsync} from "../hooks/useAsync";
 import {
 	type SlugContext,
@@ -47,6 +46,7 @@ import type {
 	PathnameOptions,
 	PathnameSourceFn,
 } from "../types";
+import {ValidationStatus} from "./validation-status";
 
 const UnlockButton = styled(Button)`
   position: static !important;
@@ -98,7 +98,7 @@ export function PathnameFieldComponent(
 	const segments = value?.current?.split("/").slice(0);
 	const folder = segments?.slice(0, -1).join("/");
 	const slug = segments?.slice(-1)[0] || "";
-	const [folderLocked, setFolderLocked] = useState(!!folder);
+	const {folderLocked, startEditing, stopEditing} = useFolderLock(folder);
 	const folderCanUnlock = !readOnly && folderOptions.canUnlock;
 	const sourceField = fieldOptions?.source;
 
@@ -194,21 +194,16 @@ export function PathnameFieldComponent(
 	const unlockFolder: React.MouseEventHandler<HTMLButtonElement> = useCallback(
 		(e) => {
 			e.preventDefault();
-			setFolderLocked(false);
+			startEditing();
 			requestAnimationFrame(() => {
 				fullPathInputRef?.current?.focus?.();
 			});
 		},
-		[setFolderLocked, fullPathInputRef],
+		[startEditing, fullPathInputRef],
 	);
 
-	const handleBlur: React.FocusEventHandler<HTMLInputElement> =
-		useCallback(() => {
-			setFolderLocked(!!folder);
-		}, [folder, setFolderLocked]);
-
 	const pathInput = useMemo(() => {
-		if (folderLocked && folder) {
+		if (folderLocked) {
 			return (
 				<Flex gap={1} align="center">
 					<Card
@@ -251,7 +246,6 @@ export function PathnameFieldComponent(
 							value={slug}
 							onChange={updateFinalSegment}
 							ref={pathSegmentInputRef}
-							onBlur={handleBlur}
 							disabled={readOnly}
 							{...inputValidationProps}
 						/>
@@ -287,7 +281,8 @@ export function PathnameFieldComponent(
 						value={value?.current || ""}
 						onChange={updateFullPath}
 						ref={fullPathInputRef}
-						onBlur={handleBlur}
+						onFocus={startEditing}
+						onBlur={stopEditing}
 						disabled={readOnly}
 						style={{flex: 1}}
 						{...inputValidationProps}
@@ -321,7 +316,6 @@ export function PathnameFieldComponent(
 		folder,
 		folderCanUnlock,
 		folderLocked,
-		handleBlur,
 		i18nOptions,
 		inputValidationProps,
 		localizedPathname,
@@ -330,6 +324,8 @@ export function PathnameFieldComponent(
 		readOnly,
 		slug,
 		sourceField,
+		startEditing,
+		stopEditing,
 		unlockFolder,
 		updateFinalSegment,
 		updateFullPath,
@@ -346,11 +342,7 @@ export function PathnameFieldComponent(
 					</Text>
 					{validation.length > 0 && (
 						<Box marginLeft={2}>
-							<FormFieldValidationStatus
-								fontSize={1}
-								placement="top"
-								validation={validation}
-							/>
+							<ValidationStatus validation={validation} />
 						</Box>
 					)}
 				</Flex>
