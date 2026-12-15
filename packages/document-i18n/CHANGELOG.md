@@ -1,5 +1,12 @@
 # @tinloof/sanity-document-i18n
 
+## 3.0.1
+
+### Patch Changes
+
+- Updated dependencies [3bb0b75]
+  - @tinloof/sanity-extends@3.1.0
+
 ## 3.0.0
 
 ### Major Changes

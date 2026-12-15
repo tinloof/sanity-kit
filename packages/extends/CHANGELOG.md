@@ -1,5 +1,11 @@
 # @tinloof/sanity-extends
 
+## 3.1.0
+
+### Minor Changes
+
+- 3bb0b75: Allow Sanity Studio v7 with a `^6.12.0 || ^7.0.0` peer range.
+
 ## 3.0.0
 
 ### Major Changes
