@@ -68,7 +68,7 @@
 		"@sanity/incompatible-plugin": "^1.0.5",
 		"@sanity/orderable-document-list": "^3.0.2",
 		"@sanity/ui": "^4.2.0",
-		"@sanity/util": "6.13.1",
+		"@sanity/util": "^6.13.1 || ^7.0.0",
 		"@tanstack/react-virtual": "^3.14.11",
 		"@tinloof/sanity-web": "workspace:*",
 		"lodash": "^4.18.1",
