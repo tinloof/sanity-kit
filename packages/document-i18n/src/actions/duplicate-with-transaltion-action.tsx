@@ -4,17 +4,21 @@ import {uuid} from "@sanity/uuid";
 import {useCallback, useMemo, useState} from "react";
 import {filter, firstValueFrom} from "rxjs";
 import {
-	DEFAULT_STUDIO_CLIENT_OPTIONS,
 	type DocumentActionComponent,
 	type Id,
-	InsufficientPermissionsMessage,
 	useClient,
 	useCurrentUser,
+	useDocumentStore,
+} from "sanity";
+import {
+	DEFAULT_STUDIO_CLIENT_OPTIONS,
+	InsufficientPermissionsMessage,
+} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";
+import {
 	useDocumentOperation,
 	useDocumentPairPermissions,
-	useDocumentStore,
-	useTranslation,
-} from "sanity";
+} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
+import {useTranslation} from "sanity/i18n";
 import {useRouter} from "sanity/router";
 import {structureLocaleNamespace} from "sanity/structure";
 import {useDocumentI18nContext} from "../components/document-i18n-context";

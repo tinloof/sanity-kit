@@ -1,6 +1,11 @@
 import {Card, Spinner} from "@sanity/ui";
 import {useEffect, useMemo} from "react";
-import {Preview, useEditState, useSchema, useValidationStatus} from "sanity";
+import {useSchema} from "sanity";
+import {
+	Preview,
+	useEditState,
+	useValidationStatus,
+} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
 
 type DocumentCheckProps = {
 	id: string;

@@ -1,7 +1,8 @@
 import {Button, Card, Dialog, Inline, Stack, Text} from "@sanity/ui";
 import {useToast} from "@sanity/ui/toast";
 import {useCallback, useState} from "react";
-import {TextWithTone, useClient, useWorkspace} from "sanity";
+import {useClient, useWorkspace} from "sanity";
+import {TextWithTone} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";
 
 import {API_VERSION} from "../../constants";
 import type {TranslationReference} from "../../types";

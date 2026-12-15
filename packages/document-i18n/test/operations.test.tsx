@@ -26,19 +26,35 @@ vi.mock("sanity", async (importOriginal) => ({
 	...(await importOriginal<typeof import("sanity")>()),
 	useClient: () => host.client,
 	useDocumentStore: () => host.store,
-	useDocumentOperation: () => ({duplicate: {disabled: false}}),
-	useDocumentPairPermissions: () => [host.permissions, false],
 	useCurrentUser: () => ({id: "editor"}),
-	useTranslation: () => ({t: (key: string) => key}),
-	useEditState: () => host.editState,
 }));
+vi.mock("sanity/i18n", async (importOriginal) => ({
+	...(await importOriginal<typeof import("sanity/i18n")>()),
+	useTranslation: () => ({t: (key: string) => key}),
+}));
+vi.mock(
+	"sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy",
+	async (importOriginal) => ({
+		...(await importOriginal<
+			typeof import("sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy")
+		>()),
+		useDocumentOperation: () => ({duplicate: {disabled: false}}),
+		useDocumentPairPermissions: () => [host.permissions, false],
+		useEditState: () => host.editState,
+	}),
+);
 vi.mock("sanity/router", () => ({
 	useRouter: () => ({navigateIntent: host.navigateIntent}),
 }));
 vi.mock("sanity/structure", () => ({
 	structureLocaleNamespace: "structure",
-	useDocumentPane: () => ({onChange: host.onChange}),
 }));
+vi.mock(
+	"sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure",
+	() => ({
+		useDocumentPane: () => ({onChange: host.onChange}),
+	}),
+);
 vi.mock("@sanity/ui/toast", () => ({useToast: () => host.toast}));
 vi.mock("@sanity/ui/tooltip", () => ({Tooltip: ({children}: any) => children}));
 vi.mock("@sanity/ui", () => {

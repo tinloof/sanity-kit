@@ -1,16 +1,16 @@
 import {isImageSource, type SanityImageSource} from "@sanity/asset-utils";
 import {DocumentIcon} from "@sanity/icons/Document";
+import {WarningOutlineIcon} from "@sanity/icons/WarningOutline";
 import {createImageUrlBuilder} from "@sanity/image-url";
 import React, {useMemo} from "react";
 import {isValidElementType} from "react-is";
 import {useObservable} from "react-rx";
 import {
-	getPreviewStateObservable,
-	getPreviewValueWithFallback,
+	getPublishedId,
+	getVersionFromId,
 	type ImageUrlFitMode,
-	isString,
+	isVersionId,
 	type SanityDefaultPreviewProps,
-	type SanityDocument,
 	type SchemaType,
 	useClient,
 	useDocumentPreviewStore,
@@ -18,6 +18,8 @@ import {
 } from "sanity";
 
 import type {FolderTreeNode, TreeNode} from "../../../types";
+
+const MissingDocumentIcon = () => <WarningOutlineIcon />;
 
 const PreviewElement = React.memo(function PreviewElement(props: {
 	item: Exclude<TreeNode, FolderTreeNode>; // Only accepts a PageTreeNode, FolderTreeNode is forbidden
@@ -47,30 +49,34 @@ const Preview = React.memo(function Preview({
 	fallback?: React.ReactNode | string;
 }): React.ReactNode {
 	const documentPreviewStore = useDocumentPreviewStore();
-	const previewState = useObservable(
+	const publishedId = getPublishedId(item._id);
+	const versionId = isVersionId(item._id)
+		? getVersionFromId(item._id)
+		: "drafts";
+	const main = useObservable(
 		useMemo(
 			() =>
-				getPreviewStateObservable(documentPreviewStore, schemaType, item._id),
-			[item._id, documentPreviewStore, schemaType],
+				documentPreviewStore.observeForPreview({_id: publishedId}, schemaType),
+			[documentPreviewStore, publishedId, schemaType],
+		),
+	);
+	const version = useObservable(
+		useMemo(
+			() =>
+				documentPreviewStore.observeForPreview({_id: publishedId}, schemaType, {
+					perspective: versionId ? [versionId] : undefined,
+				}),
+			[documentPreviewStore, publishedId, schemaType, versionId],
 		),
 	);
 
-	const draft = previewState?.snapshot;
-	const published = previewState?.original;
-	const isLoading = previewState?.isLoading;
-
-	const sanityDocument = useMemo(() => {
-		return {
-			_id: item._id,
-			_type: schemaType.name,
-		} as SanityDocument;
-	}, [item._id, schemaType.name]);
-
-	const previewValues = getPreviewValueWithFallback({
-		snapshot: draft,
-		original: published,
-		fallback: sanityDocument,
-	});
+	const isLoading = main === undefined || version === undefined;
+	const previewValues = main?.snapshot ||
+		version?.snapshot || {
+			title: <em>Missing document</em>,
+			subtitle: <em>Document ID: {item._id}</em>,
+			media: MissingDocumentIcon,
+		};
 
 	const showPreview =
 		schemaType?.icon ||
@@ -80,7 +86,7 @@ const Preview = React.memo(function Preview({
 		return showPreview ? (
 			<PreviewMedia
 				{...previewValues}
-				isPlaceholder={isLoading ?? true}
+				isPlaceholder={isLoading}
 				layout="default"
 				icon={schemaType?.icon}
 			/>
@@ -142,7 +148,7 @@ const PreviewMedia = (props: SanityDefaultPreviewProps): React.ReactElement => {
 			// Handle sanity image
 			return (
 				<img
-					alt={isString(title) ? title : undefined}
+					alt={typeof title === "string" ? title : undefined}
 					referrerPolicy="strict-origin-when-cross-origin"
 					style={{maxWidth: "100%"}}
 					src={
@@ -185,11 +191,11 @@ const PreviewMedia = (props: SanityDefaultPreviewProps): React.ReactElement => {
 		}
 
 		// Handle image urls
-		if (isString(imageUrl)) {
+		if (typeof imageUrl === "string") {
 			return (
 				<img
 					src={imageUrl}
-					alt={isString(title) ? title : undefined}
+					alt={typeof title === "string" ? title : undefined}
 					referrerPolicy="strict-origin-when-cross-origin"
 				/>
 			);

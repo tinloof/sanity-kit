@@ -18,7 +18,6 @@ import {getDocumentPath, stringToPathname} from "@tinloof/sanity-web";
 import type React from "react";
 import {type ReactElement, useCallback, useMemo, useRef, useState} from "react";
 import {
-	FormFieldValidationStatus,
 	type FormPatch,
 	type PatchEvent,
 	type Path,
@@ -34,7 +33,6 @@ import {
 } from "sanity/presentation";
 import {styled} from "styled-components";
 import {useDebounce, useDebouncedCallback} from "use-debounce";
-
 import {useAsync} from "../hooks/useAsync";
 import {
 	type SlugContext,
@@ -47,6 +45,7 @@ import type {
 	PathnameOptions,
 	PathnameSourceFn,
 } from "../types";
+import {ValidationStatus} from "./validation-status";
 
 const UnlockButton = styled(Button)`
   position: static !important;
@@ -346,11 +345,7 @@ export function PathnameFieldComponent(
 					</Text>
 					{validation.length > 0 && (
 						<Box marginLeft={2}>
-							<FormFieldValidationStatus
-								fontSize={1}
-								placement="top"
-								validation={validation}
-							/>
+							<ValidationStatus validation={validation} />
 						</Box>
 					)}
 				</Flex>
