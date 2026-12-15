@@ -1,6 +1,6 @@
 {
 	"name": "@tinloof/sanity-extends",
-	"version": "3.0.0",
+	"version": "3.1.0",
 	"description": "Schema extension utilities for Sanity",
 	"license": "ISC",
 	"author": "Tinloof",

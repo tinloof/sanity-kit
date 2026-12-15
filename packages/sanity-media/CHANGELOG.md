@@ -1,5 +1,11 @@
 # @tinloof/sanity-media
 
+## 2.0.0
+
+### Major Changes
+
+- 3bb0b75: Support Sanity Studio v7. The Sanity peer range is now `^6.27.0 || ^7.0.0`, so older v6 Studios must upgrade `sanity` first. The optional `@portabletext/editor` peer of `@tinloof/sanity-studio` is now `^8.2.17`, and its `@sanity/util` dependency also accepts v7.
+
 ## 1.0.1
 
 ### Patch Changes
