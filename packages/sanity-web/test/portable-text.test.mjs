@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {PortableText} from "../dist/components/portable-text.mjs";
+import {PortableText} from "../dist/components/portable-text.js";
 
 const block = (key, text, extra = {}) => ({
 	_type: "block",
