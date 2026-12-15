@@ -1,6 +1,5 @@
 import {Text} from "@sanity/ui";
-import {useSchema} from "sanity";
-import {Preview} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
+import {Preview, useSchema} from "sanity";
 import {Feedback} from "sanity-plugin-utils";
 import {METADATA_SCHEMA_NAME} from "../../constants";
 

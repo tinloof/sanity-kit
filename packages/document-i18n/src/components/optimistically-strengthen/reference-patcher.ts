@@ -1,7 +1,6 @@
 import {useEffect} from "react";
-import {PatchEvent, unset, useClient} from "sanity";
-import {useEditState} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
-import {useDocumentPane} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure";
+import {PatchEvent, unset, useClient, useEditState} from "sanity";
+import {useDocumentPane} from "sanity/structure";
 
 import {API_VERSION} from "../../constants";
 import type {TranslationReference} from "../../types";
