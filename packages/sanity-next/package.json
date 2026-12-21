@@ -113,8 +113,8 @@
 		"next-sanity": "^13.3.4",
 		"react": "^19.2.8",
 		"react-dom": "^19.2.8",
-		"sanity": "6.28.2",
-		"tsup": "^8.5.1",
+		"sanity": "7.1.0",
+		"tsup": "^9.0.0",
 		"typescript": "npm:@typescript/typescript6@6.0.2",
 		"vitest": "5.0.0"
 	},

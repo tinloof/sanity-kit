@@ -32,10 +32,10 @@
 	},
 	"devDependencies": {
 		"@types/lodash": "^4.17.25",
-		"tsup": "^8.5.1",
+		"tsup": "^9.0.0",
 		"typescript": "npm:@typescript/typescript6@6.0.2",
 		"vitest": "^5.0.0",
-		"sanity": "6.28.2",
+		"sanity": "7.1.0",
 		"@typescript/native": "npm:typescript@7.0.2"
 	},
 	"publishConfig": {
