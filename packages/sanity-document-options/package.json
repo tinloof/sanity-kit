@@ -53,31 +53,31 @@
 		}
 	},
 	"dependencies": {
-		"@sanity/icons": "^5.2.1",
+		"@sanity/icons": "^5.4.1",
 		"@sanity/incompatible-plugin": "^1.0.5",
-		"@sanity/orderable-document-list": "^3.0.2",
+		"@sanity/orderable-document-list": "^3.0.4",
 		"pluralize": "^8.0.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.12",
+		"@biomejs/biome": "2.6.12",
 		"@sanity/pkg-utils": "^12.3.4",
 		"@sanity/plugin-kit": "^10.0.9",
 		"@tinloof/sanity-extends": "workspace:*",
 		"@types/pluralize": "^0.0.33",
-		"@types/react": "^19.2.18",
-		"react": "^19.2.8",
-		"react-dom": "^19.2.8",
+		"@types/react": "^19.3.4",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
 		"sanity": "6.28.2",
-		"styled-components": "^6.5.3",
+		"styled-components": "^6.7.0",
 		"typescript": "npm:@typescript/typescript6@6.0.2",
-		"@typescript/native": "npm:typescript@7.0.2",
-		"oxfmt": "^0.63.0",
-		"oxlint": "^1.80.0"
+		"@typescript/native": "npm:typescript@7.1.2",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0"
 	},
 	"peerDependencies": {
 		"@tinloof/sanity-extends": "workspace:*",
-		"react": "^19.2.4",
-		"react-dom": "^19.2.4",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
 		"sanity": "^6.27.0 || ^7.0.0"
 	},
 	"engines": {
