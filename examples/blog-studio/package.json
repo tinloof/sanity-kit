@@ -19,26 +19,26 @@
 		"./types": "./sanity.types.ts"
 	},
 	"dependencies": {
-		"@sanity/client": "^8.6.1",
-		"@sanity/code-input": "^7.3.8",
-		"@sanity/table": "^3.1.16",
+		"@sanity/client": "^8.18.0",
+		"@sanity/code-input": "^7.3.18",
+		"@sanity/table": "^3.1.22",
 		"@sanity/vision": "6.28.2",
 		"@tinloof/sanity-document-options": "workspace:*",
 		"@tinloof/sanity-extends": "workspace:*",
 		"@tinloof/sanity-media": "workspace:*",
 		"@tinloof/sanity-studio": "workspace:*",
 		"groq": "6.28.2",
-		"react": "^19.3.0",
-		"react-dom": "^19.3.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
 		"sanity": "6.28.2",
-		"styled-components": "^6.5.3"
+		"styled-components": "^6.7.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.13",
-		"@types/node": "^24.13.4",
-		"@types/react": "^19.3.0",
+		"@biomejs/biome": "2.6.12",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"typescript": "npm:@typescript/typescript6@6.0.2",
-		"@typescript/native": "npm:typescript@7.0.2"
+		"@typescript/native": "npm:typescript@7.1.2"
 	}
 }
