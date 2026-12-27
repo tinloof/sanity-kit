@@ -10,6 +10,9 @@
   schedule: ["before 4am on monday"],
   labels: ["dependencies"],
   rangeStrategy: "bump",
+  // Match pnpm's default minimumReleaseAge (1 day) so install doesn't reject new versions.
+  minimumReleaseAge: "1 day",
+  internalChecksFilter: "strict",
   includePaths: ["package.json", "pnpm-workspace.yaml", "packages/**", "apps/**", "examples/**", ".github/workflows/**"],
   ignorePaths: ["packages/typescript-config", "packages/eslint-config"],
   ignoreDeps: [
