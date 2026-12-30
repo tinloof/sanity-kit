@@ -37,8 +37,6 @@
 		"storage"
 	],
 	"devDependencies": {
-		"@sanity/icons": "^5.2.1",
-		"@sanity/ui": "^4.2.0",
 		"@types/react": "^19.2.18",
 		"@types/react-dom": "^19.2.7",
 		"react": "^19.2.8",
@@ -50,8 +48,6 @@
 		"@typescript/native": "npm:typescript@7.0.2"
 	},
 	"peerDependencies": {
-		"@sanity/icons": "^5.0.0",
-		"@sanity/ui": "^4.0.0",
 		"react": "^19.2.4",
 		"react-dom": "^19.2.4",
 		"sanity": "^6.27.0 || ^7.0.0",
@@ -60,7 +56,9 @@
 	"dependencies": {
 		"@aws-sdk/client-s3": "^3.1128.0",
 		"@aws-sdk/s3-request-presigner": "^3.1128.0",
+		"@sanity/icons": "^5.0.0",
 		"@sanity/studio-secrets": "^5.0.1",
+		"@sanity/ui": "^4.0.0",
 		"swr": "^2.5.1"
 	},
 	"publishConfig": {

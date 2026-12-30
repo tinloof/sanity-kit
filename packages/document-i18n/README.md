@@ -10,6 +10,10 @@ A Sanity Studio plugin that enables internationalization (i18n) for documents wi
 pnpm add @tinloof/sanity-document-i18n
 ```
 
+## Upgrading to the Sanity 7 release
+
+This release supports Sanity `^6.27.0 || ^7.0.0`. Studios on Sanity 6.12 to 6.26 must upgrade `sanity` (and `@sanity/mutator`, if installed directly) to 6.27 or later first. `@sanity/ui` and `@sanity/icons` are now regular dependencies, so the Studio no longer needs to install them. Existing translation data and plugin configuration are unchanged.
+
 ## Upgrading to the Sanity 6 release
 
 This release requires Sanity `^6.12.0` (stable major 6 from 6.12; Sanity 5 is no longer supported), React and React DOM 19.2.4 or later within major 19, Sanity UI 4, and Sanity icons 5. Sanity requires Node.js 22.12 or later. Repository development uses Node.js 24.18 and pnpm 12.3.4.
@@ -20,7 +24,7 @@ The consuming Studio configures `locales`, `localeField`, and reference behavior
 
 This compatibility statement covers data created by this standalone plugin. Data written by other internationalization plugins with a different metadata format needs a separate compatibility review.
 
-The standard `definePathname` helper from `@tinloof/sanity-studio` preserves locale-aware uniqueness on Sanity 6.13.1. Sanity still has an upstream regression affecting raw slug schemas, including named aliases and precompiled validation rules. The translation plugin does not patch those schemas. If your Studio uses them, verify its custom uniqueness checks; Sanity 6.12.0 remains within the supported range while an upstream fix is pending.
+The standard `definePathname` helper from `@tinloof/sanity-studio` preserves locale-aware uniqueness on Sanity 6.13.1. Sanity still has an upstream regression affecting raw slug schemas, including named aliases and precompiled validation rules. The translation plugin does not patch those schemas. If your Studio uses them, verify its custom uniqueness checks.
 
 Ordinary localized document actions include translation-group duplication and reference-aware deletion. Published references are strengthened with revision guards unless `weakReferences` is enabled. Duplication can leave new draft copies if a later operation fails; inspect and remove those copies before retrying. The plugin does not roll back successful copies.
 
