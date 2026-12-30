@@ -11,7 +11,7 @@ import {
 import {Popover} from "@sanity/ui/popover";
 import {uuid} from "@sanity/uuid";
 import {type FormEvent, useCallback, useMemo, useState} from "react";
-import {useEditState} from "sanity";
+import {useEditState} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
 
 import {useTranslationMetadata} from "../hooks/use-locale-metadata";
 import {useStrengthenTranslation} from "../hooks/use-strengthen-translation";

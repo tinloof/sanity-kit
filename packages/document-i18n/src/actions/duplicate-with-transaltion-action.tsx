@@ -4,21 +4,26 @@ import {uuid} from "@sanity/uuid";
 import {useCallback, useMemo, useState} from "react";
 import {filter, firstValueFrom} from "rxjs";
 import {
-	DEFAULT_STUDIO_CLIENT_OPTIONS,
 	type DocumentActionComponent,
 	type Id,
-	InsufficientPermissionsMessage,
 	useClient,
 	useCurrentUser,
+	useDocumentStore,
+} from "sanity";
+import {InsufficientPermissionsMessage} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";
+import {
 	useDocumentOperation,
 	useDocumentPairPermissions,
-	useDocumentStore,
-	useTranslation,
-} from "sanity";
+} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
+import {useTranslation} from "sanity/i18n";
 import {useRouter} from "sanity/router";
 import {structureLocaleNamespace} from "sanity/structure";
 import {useDocumentI18nContext} from "../components/document-i18n-context";
-import {METADATA_SCHEMA_NAME, TRANSLATIONS_ARRAY_NAME} from "../constants";
+import {
+	API_VERSION,
+	METADATA_SCHEMA_NAME,
+	TRANSLATIONS_ARRAY_NAME,
+} from "../constants";
 import {useTranslationMetadata} from "../hooks/use-locale-metadata";
 import {documentI18nLocaleNamespace} from "../i18n";
 import {createReference} from "../utils/create-reference";
@@ -52,7 +57,7 @@ export const DuplicateWithTranslationsAction: DocumentActionComponent = ({
 		return Array.isArray(data) && data.length <= 1;
 	}, [data]);
 	const metadataDocument = Array.isArray(data) && data.length ? data[0] : null;
-	const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS);
+	const client = useClient({apiVersion: API_VERSION});
 	const toast = useToast();
 	const {t: s} = useTranslation(structureLocaleNamespace);
 	const {t: d} = useTranslation(documentI18nLocaleNamespace);
