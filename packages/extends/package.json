@@ -31,12 +31,12 @@
 		"sanity": "^6.12.0 || ^7.0.0"
 	},
 	"devDependencies": {
-		"@types/lodash": "^4.17.25",
+		"@types/lodash": "^4.17.28",
 		"tsup": "^8.5.1",
 		"typescript": "npm:@typescript/typescript6@6.0.2",
-		"vitest": "^5.0.0",
+		"vitest": "^5.1.2",
 		"sanity": "6.28.2",
-		"@typescript/native": "npm:typescript@7.0.2"
+		"@typescript/native": "npm:typescript@7.1.2"
 	},
 	"publishConfig": {
 		"access": "public"
